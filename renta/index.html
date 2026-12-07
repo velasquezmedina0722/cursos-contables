@@ -97,7 +97,7 @@ const m=n=>"B/. "+(n+0).toLocaleString("en-US",{minimumFractionDigits:2,maximumF
 const r2=n=>Math.round(n*100)/100;
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const lastYear=now.getFullYear()-1;
-const F=[["sal","Salario del año","Lo que dice su ficha o certificado"],["otr","Otros ingresos","Negocio, profesión, alquileres"],["gas","Gastos","Del negocio, hipoteca, médicos, educación"],["ret","Impuesto que ya le retuvieron","Sale en el certificado del empleador"]];
+const F=[["sal","Salario del año","Solo si es asalariado. Si no, déjelo vacío"],["otr","Ingresos por cuenta propia","Negocio, profesión, servicios, alquileres"],["gas","Gastos","Del negocio, hipoteca, médicos, educación"],["ret","Impuesto que ya le retuvieron","Solo si es asalariado. Si no, déjelo vacío"]];
 let Y=[{y:lastYear,sal:0,otr:0,gas:0,ret:0}];
 try{const s=JSON.parse(localStorage.getItem("calc-renta-v2"));if(Array.isArray(s)&&s.length)Y=s}catch(e){}
 const save=()=>{try{localStorage.setItem("calc-renta-v2",JSON.stringify(Y))}catch(e){}};
