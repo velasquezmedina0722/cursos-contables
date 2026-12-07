@@ -96,7 +96,7 @@ const $=id=>document.getElementById(id);
 const m=n=>"B/. "+(n+0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const r2=n=>Math.round(n*100)/100;
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-const lastYear=now.getFullYear()-1;
+const lastYear=now.getFullYear();
 const F=[["sal","Salario del año","Solo si es asalariado. Si no, déjelo vacío"],["otr","Ingresos por cuenta propia","Negocio, profesión, servicios, alquileres"],["gas","Gastos","Del negocio, hipoteca, médicos, educación"],["ret","Impuesto que ya le retuvieron","Solo si es asalariado. Si no, déjelo vacío"]];
 let Y=[{y:lastYear,sal:0,otr:0,gas:0,ret:0}];
 try{const s=JSON.parse(localStorage.getItem("calc-renta-v2"));if(Array.isArray(s)&&s.length)Y=s}catch(e){}
@@ -105,7 +105,7 @@ const isr=x=>x<=P.t1?0:x<=P.t2?(x-P.t1)*P.r1:(P.t2-P.t1)*P.r1+(x-P.t2)*P.r2;
 function render(){
   Y.sort((a,b)=>b.y-a.y);
   $("years").innerHTML=Y.map((r,i)=>`<section class="card"><div class="head"><h2>Año ${+r.y}</h2><span class="tag" id="tag${i}"></span>${Y.length>1?`<button class="x" data-del="${i}">Quitar</button>`:""}</div>
-   <div class="grid"><div><label for="y${i}">Año</label><select id="y${i}" data-i="${i}" data-k="y">${Array.from({length:8},(_,k)=>lastYear-k).map(a=>`<option ${a==r.y?"selected":""}>${a}</option>`).join("")}</select></div>
+   <div class="grid"><div><label for="y${i}">Año</label><select id="y${i}" data-i="${i}" data-k="y">${Array.from({length:9},(_,k)=>lastYear-k).map(a=>`<option ${a==r.y?"selected":""}>${a}</option>`).join("")}</select></div>
    ${F.map(f=>`<div><label for="${f[0]}${i}">${f[1]}<br><small>${f[2]}</small></label><input id="${f[0]}${i}" data-i="${i}" data-k="${f[0]}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" value="${+r[f[0]]||""}"></div>`).join("")}</div>
    <div class="res" id="res${i}"></div></section>`).join("");
   calc();
@@ -137,7 +137,7 @@ function calc(){
 }
 $("years").addEventListener("input",e=>{const t=e.target,i=t.dataset.i;if(i===undefined)return;Y[i][t.dataset.k]=parseFloat(t.value)||0;if(t.dataset.k==="y")render();else calc()});
 $("years").addEventListener("click",e=>{const d=e.target.dataset.del;if(d===undefined)return;Y.splice(+d,1);render()});
-$("bAdd").addEventListener("click",()=>{const used=Y.map(r=>+r.y);let y=lastYear;while(used.includes(y)&&y>lastYear-7)y--;Y.push({y,sal:0,otr:0,gas:0,ret:0});render()});
+$("bAdd").addEventListener("click",()=>{const used=Y.map(r=>+r.y);let y=lastYear;while(used.includes(y)&&y>lastYear-8)y--;Y.push({y,sal:0,otr:0,gas:0,ret:0});render()});
 $("bCopy").addEventListener("click",async()=>{const t=["Cálculo estimado del impuesto sobre la renta",...out,"",$("tl").textContent+": "+$("tv").textContent,$("td").textContent,"Es un estimado; no reemplaza la declaración."].join("\n");
   try{await navigator.clipboard.writeText(t);say("Resultado copiado.")}catch(e){say("No se pudo copiar en este visor.")}});
 const sm=s=>{$("smsg").textContent=s};
